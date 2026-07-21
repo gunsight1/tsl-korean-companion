@@ -8,7 +8,7 @@
 - 계정: `kyn4910-wq`
 - 저장소 공개 설정: 비공개
 - 기본 브랜치: `main`
-- 현재 기준 커밋: `05a0c9dc3db17ca322c27a9831b9fb62dc7eeb91`
+- 현재 기준 커밋: `6aaeb0c` (`Link handoff guide from README`)
 - 로컬 원격: `https://github.com/kyn4910-wq/tsl-korean-companion.git`
 
 ## 다른 컴퓨터에서 시작
@@ -75,4 +75,3 @@ adb logcat | Select-String 'TSL|Ble|Bluetooth|kr.tsl.companion'
 2. 원본 앱은 수정하지 않고 별도 패키지 `kr.tsl.companion`만 사용한다.
 3. BLE/CAN 실차량 송신을 추가하기 전에는 반드시 실제 TSL6에서 프레임을 캡처하고 원본 동작과 대조한다.
 4. 변경 후에는 `testDebugUnitTest assembleDebug`를 실행하고 S23 또는 에뮬레이터에서 화면을 확인한다.
-
