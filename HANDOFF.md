@@ -8,7 +8,7 @@
 - 계정: `kyn4910-wq`
 - 저장소 공개 설정: 비공개
 - 기본 브랜치: `main`
-- 현재 기준 커밋: `6aaeb0c` (`Link handoff guide from README`)
+- 현재 `main` 브랜치에 소스와 이 인수인계 문서가 함께 push돼 있다.
 - 로컬 원격: `https://github.com/kyn4910-wq/tsl-korean-companion.git`
 
 ## 다른 컴퓨터에서 시작
