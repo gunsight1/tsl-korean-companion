@@ -1,0 +1,10 @@
+.gradle/
+.kotlin/
+.superloopy/
+.tools/
+**/build/
+tmp/
+local.properties
+*.apk
+*.aab
+

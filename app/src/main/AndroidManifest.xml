@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Some Samsung/Android 16 builds still gate LE advertisements behind
+         the runtime location grant even when BLUETOOTH_SCAN is granted.  The
+         source mini-program requests location as part of its BLE help flow,
+         so keep this permission available on current Android as well. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <application
+        android:allowBackup="false"
+        android:label="TSL 한국어 동반 앱"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TslCompanion">
+        <activity
+            android:name=".SettingsDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity android:name=".ShortcutActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".OriginalFeatureActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".SpecialModuleSettingsActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".SpecialModuleStatusActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".DebugActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".GaugeActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".RootInfoActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
