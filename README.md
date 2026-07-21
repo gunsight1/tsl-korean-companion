@@ -3,6 +3,10 @@
 Android companion app for the TSL electronic module, with Korean UI and BLE
 discovery/connection support.
 
+For cross-computer continuation, read [HANDOFF.md](HANDOFF.md) first. It records
+the GitHub repository, build commands, S23/ADB checks, current BLE behavior,
+and the remaining safety constraints.
+
 ## Build
 
 1. Open this folder in Android Studio.
