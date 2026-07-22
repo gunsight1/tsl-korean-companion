@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
@@ -9,8 +9,11 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <application
+        android:name=".TslApplication"
+        android:icon="@drawable/tesla_mark"
+        android:roundIcon="@drawable/tesla_mark"
         android:allowBackup="false"
-        android:label="TSL 한국어 동반 앱"
+        android:label="TSL Companion"
         android:supportsRtl="true"
         android:theme="@style/Theme.TslCompanion">
         <activity
@@ -19,6 +22,7 @@
             android:screenOrientation="portrait" />
         <activity android:name=".ShortcutActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".OriginalFeatureActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".PreconditioningActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".SpecialModuleSettingsActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".SpecialModuleStatusActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".DebugActivity" android:exported="false" android:screenOrientation="portrait" />
