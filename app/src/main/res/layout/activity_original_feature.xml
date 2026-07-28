@@ -1,46 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/colorPrimary"
-    android:orientation="vertical">
-
-    <LinearLayout
-        android:id="@+id/topHeader"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="@color/colorPrimary"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="12dp">
-        <TextView
-            android:id="@+id/backButton"
-            android:layout_width="44dp"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="‹"
-            android:textColor="@color/colorWhite"
-            android:textSize="38sp" />
-        <TextView
-            android:id="@+id/titleText"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="TSL 전자 모듈"
-            android:textColor="@color/colorWhite"
-            android:textSize="22sp" />
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/colorPrimary" android:orientation="vertical">
+    <LinearLayout android:id="@+id/topHeader" android:layout_width="match_parent" android:layout_height="56dp" android:background="@color/colorPrimary" android:gravity="center_vertical" android:paddingHorizontal="12dp">
+        <TextView android:id="@+id/backButton" android:layout_width="44dp" android:layout_height="match_parent" android:gravity="center" android:text="‹" android:textColor="@color/colorWhite" android:textSize="38sp"/>
+        <TextView android:id="@+id/titleText" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="TSL 모듈" android:textColor="@color/colorWhite" android:textSize="21sp" android:textStyle="bold"/>
     </LinearLayout>
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="#F1F1F1">
-        <LinearLayout
-            android:id="@+id/content"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#F1F1F1"
-            android:orientation="vertical" />
-    </ScrollView>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="#F4F8F7"><LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:background="#F4F8F7" android:orientation="vertical"/></ScrollView>
 </LinearLayout>

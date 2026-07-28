@@ -2,7 +2,7 @@
 <resources>
     <color name="colorPrimary">#78C3AF</color>
     <color name="colorPrimaryDark">#286B5A</color>
-    <color name="colorPanel">#F6F6F6</color>
+    <color name="colorPanel">#F4F8F7</color>
     <color name="colorText">#1C2421</color>
     <color name="colorMuted">#66736D</color>
     <color name="colorDanger">#B64040</color>
@@ -43,3 +43,4 @@
     <color name="colorGaugeSpeedLimitBorder">#EA4B3C</color>
     <color name="colorGaugeSpeedLimitText">#505050</color>
 </resources>
+

@@ -7,6 +7,8 @@ import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.GradientDrawable
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.Gravity
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -17,6 +19,15 @@ import androidx.appcompat.app.AppCompatActivity
 
 /** Static debug reconstruction of the original pages/gauge/gauge Type2 layout. */
 class GaugeActivity : AppCompatActivity() {
+    private val liveHandler = Handler(Looper.getMainLooper())
+    private val livePoll = object : Runnable {
+        override fun run() {
+            if (!isFinishing) {
+                BleLink.requestGaugeInfo()
+                liveHandler.postDelayed(this, 1000L)
+            }
+        }
+    }
     private val sourceIconFont by lazy { Typeface.createFromAsset(assets, "iconfont.ttf") }
     private var leftBottomIndex = 0
     private var rightBottomIndex = 0
@@ -61,6 +72,12 @@ class GaugeActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         renderFromSavedPreferences()
+        liveHandler.post(livePoll)
+    }
+
+    override fun onPause() {
+        liveHandler.removeCallbacks(livePoll)
+        super.onPause()
     }
 
     private fun renderFromSavedPreferences() {
@@ -75,20 +92,22 @@ class GaugeActivity : AppCompatActivity() {
         val showHandsOn = prefs.getInt("gauge_gaugeHandsOn", 0) == 0
         val showRainbow = prefs.getInt("gauge_gaugeRainbow", 0) == 1
         val showAir = prefs.getInt("gauge_gaugeAir", 0) == 0
+        val live = prefs.getBoolean("gauge_live_valid", false)
         val signals = GaugeSignals(
-            turn = prefs.getInt("gauge_preview_turn", 0).coerceIn(0, 3),
-            autoPilot = prefs.getInt("gauge_preview_auto_pilot", 0).coerceIn(0, 2),
+            turn = if (live) prefs.getInt("gauge_live_turn", 0) else prefs.getInt("gauge_preview_turn", 0).coerceIn(0, 3),
+            autoPilot = if (live) prefs.getInt("gauge_live_autopilot", 0) else prefs.getInt("gauge_preview_auto_pilot", 0).coerceIn(0, 2),
             batteryHeat = prefs.getInt("gauge_preview_battery_heat", 0).coerceIn(0, 2),
             sport = prefs.getBoolean("gauge_preview_sport", false),
             speedLimit = prefs.getInt("gauge_preview_speed_limit", 0).coerceIn(0, 999),
             brakeLight = prefs.getBoolean("gauge_preview_brake_light", false),
             handsOn = prefs.getBoolean("gauge_preview_hands_on", false),
-            door = prefs.getInt("gauge_preview_door", 0).coerceIn(0, 15),
-            light = prefs.getInt("gauge_preview_light", 0).coerceIn(0, 7),
-            frunkOpen = prefs.getBoolean("gauge_preview_frunk_open", false),
-            trunkOpen = prefs.getBoolean("gauge_preview_trunk_open", false)
+            door = if (live) prefs.getInt("gauge_live_door", 0) else prefs.getInt("gauge_preview_door", 0).coerceIn(0, 15),
+            light = if (live) prefs.getInt("gauge_live_light", 0) else prefs.getInt("gauge_preview_light", 0).coerceIn(0, 7),
+            frunkOpen = if (live) prefs.getBoolean("gauge_live_frunk", false) else prefs.getBoolean("gauge_preview_frunk_open", false),
+            trunkOpen = if (live) prefs.getBoolean("gauge_live_trunk", false) else prefs.getBoolean("gauge_preview_trunk_open", false)
         )
-        val preferenceState = "$savedLeftBottom:$savedRightBottom:$savedBackground:$savedAspect:$savedType:$turnSignalStyle:$showBrakeLight:$showHandsOn:$showRainbow:$showAir:$signals"
+        val liveState = if (live) "${prefs.getInt("gauge_live_speed", 0)}:${prefs.getInt("gauge_live_gear", 0)}:${prefs.getInt("gauge_live_turn", 0)}:${prefs.getInt("gauge_live_door", 0)}:${prefs.getInt("gauge_live_light", 0)}:${prefs.getBoolean("gauge_live_frunk", false)}:${prefs.getBoolean("gauge_live_trunk", false)}" else "preview"
+        val preferenceState = "$savedLeftBottom:$savedRightBottom:$savedBackground:$savedAspect:$savedType:$turnSignalStyle:$showBrakeLight:$showHandsOn:$showRainbow:$showAir:$liveState:$signals"
         if (preferenceState == renderedPreferenceState) return
 
         leftBottomIndex = savedLeftBottom
