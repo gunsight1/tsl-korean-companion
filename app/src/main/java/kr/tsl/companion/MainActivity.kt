@@ -50,6 +50,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var settingsButton: View
     private lateinit var statusButton: View
     private lateinit var myButton: View
+    private lateinit var navButton: View
 
     private var scanner: android.bluetooth.le.BluetoothLeScanner? = null
     private var gatt: BluetoothGatt? = null
@@ -140,6 +141,9 @@ class MainActivity : AppCompatActivity() {
         myButton.setOnClickListener {
             startActivity(Intent(this, RootInfoActivity::class.java).putExtra(RootInfoActivity.EXTRA_PAGE, RootInfoActivity.MY))
         }
+        findViewById<View>(R.id.navButton).setOnClickListener {
+            startActivity(Intent(this, NavCameraActivity::class.java))
+        }
         updateAdapterState()
         // A simulated connection is intentionally persistent so that a cold app
         // restart does not make the connected-only pages disappear during UI review.
@@ -153,6 +157,7 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         stopScan()
         debugHandler.removeCallbacksAndMessages(null)
+        BleConnection.onGattDisconnected()
         gatt?.close()
         super.onDestroy()
     }
@@ -503,6 +508,7 @@ class MainActivity : AppCompatActivity() {
         connectionText.text = "$name 연결 중"
         updateStatus("연결 중입니다. 모듈에는 명령을 보내지 않습니다")
         gatt = device.connectGatt(this, false, gattCallback, BluetoothDevice.TRANSPORT_LE)
+        BleConnection.onGattReady(gatt!!, name)
     }
 
     private val gattCallback = object : BluetoothGattCallback() {
@@ -515,6 +521,7 @@ class MainActivity : AppCompatActivity() {
                     }
                     BluetoothGatt.STATE_DISCONNECTED -> {
                         connectionText.text = "연결 해제됨 (상태 코드 $status)"
+                        BleConnection.onGattDisconnected()
                         updateStatus("모듈 연결이 끊어졌습니다")
                     }
                 }

@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/topNavBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/colorPrimary"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp">
+
+        <TextView
+            android:id="@+id/navTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="자율 주행"
+            android:textColor="@color/colorWhite"
+            android:textSize="18sp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/bleStatusIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BLE 연결 안됨"
+            android:textColor="@color/colorWhite"
+            android:textSize="12sp"
+            android:padding="4dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/hudPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="#CCFFFFFF"
+            android:padding="12dp">
+            <TextView
+                android:id="@+id/currentSpeedText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 km/h"
+                android:textSize="32sp"
+                android:textColor="@color/colorText"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/targetSpeedText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="목표: -- km/h"
+                android:textSize="14sp"
+                android:textColor="@color/colorSignalOrange" />
+            <TextView
+                android:id="@+id/speedStatusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="속도 제어 대기"
+                android:textSize="12sp"
+                android:textColor="@color/colorMuted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="#CCFFFFFF"
+            android:padding="12dp"
+            android:layout_marginStart="8dp">
+            <TextView
+                android:id="@+id/nextManeuverText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="다음: --"
+                android:textSize="14sp"
+                android:textColor="@color/colorText" />
+            <TextView
+                android:id="@+id/distanceText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="-- m"
+                android:textSize="24sp"
+                android:textColor="@color/colorText"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/navStatusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="목적지 설정 필요"
+                android:textSize="12sp"
+                android:textColor="@color/colorMuted" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/cameraContainer"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:elevation="4dp">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/cameraPreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/cameraStatusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:text="카메라: 대기"
+            android:textSize="10sp"
+            android:textColor="@color/colorWhite"
+            android:background="#AA000000"
+            android:padding="2dp" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomControlBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:background="#EEFFFFFF"
+        android:padding="12dp"
+        android:elevation="8dp">
+
+        <Button
+            android:id="@+id/destButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="목적지 설정"
+            android:textSize="14sp"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="@color/colorPrimary" />
+
+        <Button
+            android:id="@+id/navControlButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="네비 시작"
+            android:textSize="14sp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="@color/colorPrimaryDark" />
+
+        <Button
+            android:id="@+id/emergencyStopButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="긴급 정지"
+            android:textSize="14sp"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="@color/colorDanger" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/simulationPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="#EEFFFFFF"
+        android:padding="16dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="시뮬레이션 속도 (km/h)"
+            android:textSize="14sp" />
+        <SeekBar
+            android:id="@+id/simSpeedSeek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="120"
+            android:progress="0" />
+        <TextView
+            android:id="@+id/simSpeedValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 km/h"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/simToggleButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="시뮬레이션 모드 전환"
+            android:backgroundTint="@color/colorSignalOrange" />
+    </LinearLayout>
+
+</FrameLayout>
