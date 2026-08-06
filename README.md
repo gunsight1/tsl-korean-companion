@@ -7,6 +7,12 @@ For cross-computer continuation, read [HANDOFF.md](HANDOFF.md) first. It records
 the GitHub repository, build commands, S23/ADB checks, current BLE behavior,
 and the remaining safety constraints.
 
+## APK download
+
+The latest debug APK is available at
+[`artifacts/tsl-korean-companion-debug.apk`](artifacts/tsl-korean-companion-debug.apk).
+Install it on a test device with `adb install -r`.
+
 ## Build
 
 1. Open this folder in Android Studio.
