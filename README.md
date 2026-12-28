@@ -3,6 +3,11 @@
 Android companion app for the TSL electronic module, with Korean UI and BLE
 discovery/connection support.
 
+For this fork's Windows development setup and differences from the older
+handoff notes, read [DEVELOPMENT.md](DEVELOPMENT.md). Run
+`.\scripts\build.ps1` in PowerShell to configure the local environment, run
+unit tests, and build the debug APK.
+
 For cross-computer continuation, read [HANDOFF.md](HANDOFF.md) first. It records
 the GitHub repository, build commands, S23/ADB checks, current BLE behavior,
 and the remaining safety constraints.
